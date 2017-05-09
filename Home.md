@@ -4,10 +4,10 @@ JENKINS_JAVA_OPTIONS="-Djava.awt.headless=true -Dhudson.ClassicPluginStrategy.no
 
 我在前面加一个nginx反向代理后很快，我新安装的jenkins页面打开需要好几分钟，用nginx的80端口访问一点问题没有，大家试一下是不是url里面带端口的问题，因为rpm安装的jenkins我修改80端口没成功，我不知道是js的问题还是我们的网络问题，估计是jenkins的js访问8080端口的url参数解析错误导致超时。
 
-https://wiki.jenkins-ci.org/display/JENKINS/Access+Logging
+#https://wiki.jenkins-ci.org/display/JENKINS/Access+Logging
 
 
--XX:+AlwaysPreTouch
+[-XX:+AlwaysPreTouch](http://cache.baiducontent.com/c?m=9f65cb4a8c8507ed4fece763105392230e54f7257b8c8148228a8448e435061e5a35a3fd7c734e5392d808335ac82d08a2e4732f77552fa09bbe9f4badf1d83f2ef83035030b873105d369b8ca36769f65c311a8b81897f8b06584afa29582130290&p=9c769a478dd01cfd19bd9b7d0d1290&newp=9a64841a86cc42af5cfbc7710f52c1231610db2151d4db156b82c825d7331b001c3bbfb423241303d8c47c6100af425aebf63575370825a3dda5c91d9fb4c574799e&user=baidu&fm=sc&query=-XX%3A%2BAlwaysPreTouch&qid=d35efe9500006e3a&p1=8)
 
 JAVA进程启动的时候,虽然我们可以为JVM指定合适的内存大小,但是这些内存操作系统并没有真正的分配给JVM,而是等JVM访问这些内存的时候,才真正分配,这样会造成以下问题。
 
